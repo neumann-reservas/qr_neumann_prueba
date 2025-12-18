@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abriendo Institución...</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background-color: #ffffff; }
+        .spinner { border: 4px solid rgba(0,0,0,.1); width: 36px; height: 36px; border-radius: 50%; border-left-color: #004a99; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        p { margin-top: 15px; color: #555; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="spinner"></div>
+    <p>Redirigiendo a Neumann...</p>
+
+    <script>
+        // --- 1. CONFIGURACIÓN ---
+        // PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT:
+        const GS_URL = "https://script.google.com/macros/s/AKfycbxd1y8mYjcQr1RR6YildV3iK-bqTH1AVABONe13BZYekgoSl0b8T7tgqvnzPoBk_Occ/exec"; 
+        const DESTINO = "https://www.neumann.edu.pe/";
+
+        async function registrarYRedirigir() {
+            // Capturamos datos del visitante
+            const datos = {
+                idioma: navigator.language,
+                plataforma: navigator.platform,
+                ua: navigator.userAgent,
+                ref: document.referrer || "Escaneo QR"
+            };
+
+            // Creamos la URL con los datos adjuntos
+            const params = new URLSearchParams(datos).toString();
+            const urlFinal = `${GS_URL}?${params}`;
+
+            try {
+                // Enviamos los datos a Google Sheets de forma silenciosa
+                await fetch(urlFinal, { mode: 'no-cors' });
+            } catch (error) {
+                console.error("Error al registrar");
+            } finally {
+                // Sin importar si se guardó o no, redirigimos al usuario
+                setTimeout(() => {
+                    window.location.href = DESTINO;
+                }, 500); // Pequeña pausa para asegurar el envío
+            }
+        }
+
+        // Ejecutar al entrar a la página
+        window.onload = registrarYRedirigir;
+    </script>
+</body>
+</html>
